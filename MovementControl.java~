@@ -1,0 +1,685 @@
+//librerias
+import javax.swing.JOptionPane;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+import javax.swing.JTextArea;
+import javax.swing.JButton;
+import java.awt.Color;
+import java.awt.*;  
+import javax.swing.*;  
+import javax.swing.JCheckBox;  
+public class MovementControl{
+//instancias
+  public MovementControl(){}
+  
+  //movimientos en la matriz
+  public JButton[][]  mMovents (JButton[][] btnMatButton,String data){
+ 
+    int nAleatorio = (int)(Math.random()*4+1);
+    
+    //variable de movimiento 
+    String move= "";
+    
+    //variable de nombres de personajes secundarios [] es un vector.
+    String nd [] = data.split("\n");
+    //temporal que llevara los numeros de movimientos realizados
+    int  temp=0; 
+   
+    
+    System.out.println("entra");
+    System.out.println(nd[0]);
+    
+    
+    
+    for(int i = 0; i<btnMatButton.length; i++) {  
+      for(int j = 0; j<btnMatButton.length;j++) { 
+        for(int d=0; d<data.length();i++){
+          int temDate=d;
+          if (btnMatButton[i][j].getText().equalsIgnoreCase(nd[0]) ){
+            switch (nAleatorio) //temporal de los mivimientos aleatorios
+            {
+              case 1: //case nA
+                
+                switch (temp) //temporal de los movimientos
+              {
+                case 0://case temp
+                  switch (temDate) //temporal de los nombres
+                {
+                  case 0://case tempDate
+                    //jugador por hacer 1 movimiento con 0 movimientos y jugador 0  
+  
+                
+                    if(btnMatButton[i+1][j].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "Abajo"+"Masacre"+"\n";
+                      break;
+                    }
+                    
+                    if(btnMatButton[i][j+1].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Masacre"+"\n";
+                      break;
+                    }
+                    
+                    if(btnMatButton[i-1][j].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "arriba"+"Masacre"+"\n";
+                      break;
+                    }
+                    
+                    if(btnMatButton[i][j-1].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Masacre"+"\n";
+                      break;
+                    }
+                    
+                    
+                    if(btnMatButton[i+1][j].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "abajo"+"Teletrasportacion"+"\n";
+                      break;
+                    }
+                    
+                    if(btnMatButton[i][j+1].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Teletrasportacion"+"\n";
+                      break;
+                    }
+                    
+                    
+                    if(btnMatButton[i-1][j].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "arriba"+"Teletrasportacion"+"\n";
+                      break;
+                    }
+                    
+                    if(btnMatButton[i][j-1].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Teletrasportacion"+"\n";
+                      temp++;
+                      break;
+                    }
+                    if(btnMatButton[i+1][j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "abajo"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                      break;
+                    }
+                    
+                    if(btnMatButton[i-1][j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "arriba"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                      break;
+                    }
+                    
+                    if(btnMatButton[i][1+j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                      break;
+                    }
+                    
+                    if(btnMatButton[i][1-j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                      break;
+                    }
+                    
+                    if(btnMatButton[i+1][j].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "abajo"+"Trampa"+"\n";
+                      break;
+                    }
+                    if(btnMatButton[i-1][j].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "arriba"+"Trampa"+"\n";
+                      break;
+                    }
+                    if(btnMatButton[i][j+1].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Trampa"+"\n";
+                      temp++;
+                      break;
+                    }
+                    if(btnMatButton[i+1][j-1].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Trampa"+"\n";
+                      temp++;
+                      break;
+                    }
+                    
+                    if (btnMatButton[i][j+1].getText().equals("L")){
+                      btnMatButton[i][j+1].setText(nd[0]);
+                      btnMatButton[i][j+1].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "derecha"+"moverse"+"\n";
+                      break;
+                    }
+       
+                    if (btnMatButton[i][j-1].getText().equals("L")){
+                      btnMatButton[i][j-1].setText(nd[0]);
+                      btnMatButton[i][j-1].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "izquierda"+"moverse"+"\n";
+                      break;
+                    }
+                    
+                    
+                    if (btnMatButton[i+1][j].getText().equals("L")){
+                      btnMatButton[i+1][j].setText(nd[0]);
+                      btnMatButton[i+1][j].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "abajo"+"moverse"+"\n";
+                      break;
+                    }
+                    
+                    if (btnMatButton[i-1][j].getText().equals("L")){
+                      btnMatButton[i-1][j].setText(nd[0]);
+                      btnMatButton[0][j].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "arriba"+"moverse"+"\n";
+                      break;
+                    }
+                    
+                    
+                    break;
+                  case 1://case tempDate
+                    //jugador con 4 movimientos por hacer  con 0 movimientos y jugador 1  
+                    System.out.println("4 pasos");
+                    
+                    if(btnMatButton[i+1][j].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "Abajo"+"Masacre"+"\n";
+                    }
+                    
+                    if(btnMatButton[i][j+1].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Masacre"+"\n";
+                    }
+                    
+                    if(btnMatButton[i-1][j].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "arriba"+"Masacre"+"\n";
+                    }
+                    
+                    if(btnMatButton[i][j-1].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Masacre"+"\n";
+                    }
+                    
+                    
+                    if(btnMatButton[i+1][j].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "abajo"+"Teletrasportacion"+"\n";
+                    }
+                    
+                    if(btnMatButton[i][j+1].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Teletrasportacion"+"\n";
+                    }
+                    
+                    
+                    if(btnMatButton[i-1][j].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "arriba"+"Teletrasportacion"+"\n";
+                    }
+                    
+                    if(btnMatButton[i][j-1].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Teletrasportacion"+"\n";
+                      temp++;
+                    }
+                    if(btnMatButton[i+1][j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "abajo"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                    }
+                    
+                    if(btnMatButton[i-1][j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "arriba"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                    }
+                    
+                    if(btnMatButton[i][1+j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                    }
+                    
+                    if(btnMatButton[i][1-j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                    }
+                    
+                    if(btnMatButton[i+1][j].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "abajo"+"Trampa"+"\n";
+                    }
+                    if(btnMatButton[i-1][j].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "arriba"+"Trampa"+"\n";
+                    }
+                    if(btnMatButton[i][j+1].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Trampa"+"\n";
+                      temp++;
+                    }
+                    if(btnMatButton[i+1][j-1].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Trampa"+"\n";
+                      temp++;
+                    }
+  
+                    if (btnMatButton[i][j+1].getText().equals("L")){
+                      btnMatButton[i][j+1].setText(nd[0]);
+                      btnMatButton[i][j+1].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "derecha"+"moverse"+"\n";
+                    }
+         
+                    if (btnMatButton[i][j-1].getText().equals("L")){
+                      btnMatButton[i][j-1].setText(nd[0]);
+                      btnMatButton[i][j-1].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "izquierda"+"moverse"+"\n";
+                    }
+       
+                    if (btnMatButton[i+1][j].getText().equals("L")){
+                      btnMatButton[i+1][j].setText(nd[0]);
+                      btnMatButton[i+1][j].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "abajo"+"moverse"+"\n";
+                    }
+
+                    if(i!=0){
+                      if (btnMatButton[i-1][j].getText().equals("L")){
+                        btnMatButton[i-1][j].setText(nd[0]);
+                        btnMatButton[0][j].setBackground(Color.white); 
+                        temp++;
+                        move += "Nombre: "+ nd[d] + "arriba"+"moverse"+"\n";
+                      }
+                    }
+                    break;
+                  case 2://case tempDate
+                   //jugador por hacer 1 movimiento con 0 movimientos y jugador 2
+                    System.out.println("4 pasos");
+                    
+                    
+                    if(btnMatButton[i+1][j].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "Abajo"+"Masacre"+"\n";
+                    }
+                    
+                    if(btnMatButton[i][j+1].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Masacre"+"\n";
+                    }
+                    
+                    if(btnMatButton[i-1][j].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "arriba"+"Masacre"+"\n";
+                    }
+                    
+                    if(btnMatButton[i][j-1].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Masacre"+"\n";
+                    }
+      
+                    if(btnMatButton[i+1][j].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "abajo"+"Teletrasportacion"+"\n";
+                    }
+                    
+                    if(btnMatButton[i][j+1].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Teletrasportacion"+"\n";
+                    }
+          
+                    if(btnMatButton[i-1][j].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "arriba"+"Teletrasportacion"+"\n";
+                    }
+                    
+                    if(btnMatButton[i][j-1].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Teletrasportacion"+"\n";
+                      temp++;
+                    }
+                    if(btnMatButton[i+1][j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "abajo"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                    }
+                    
+                    if(btnMatButton[i-1][j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "arriba"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                    }
+                    
+                    if(btnMatButton[i][1+j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                    }
+                    
+                    if(btnMatButton[i][1-j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                    }
+                    
+                    if(btnMatButton[i+1][j].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "abajo"+"Trampa"+"\n";
+                    }
+                    if(btnMatButton[i-1][j].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "arriba"+"Trampa"+"\n";
+                    }
+                    if(btnMatButton[i][j+1].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Trampa"+"\n";
+                      temp++;
+                    }
+                    if(btnMatButton[i+1][j-1].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Trampa"+"\n";
+                      temp++;
+                    }
+             
+                    if (btnMatButton[i][j+1].getText().equals("L")){
+                      btnMatButton[i][j+1].setText(nd[0]);
+                      btnMatButton[i][j+1].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "derecha"+"moverse"+"\n";
+                    }
+       
+                    if (btnMatButton[i][j-1].getText().equals("L")){
+                      btnMatButton[i][j-1].setText(nd[0]);
+                      btnMatButton[i][j-1].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "izquierda"+"moverse"+"\n";
+                    }
+             
+                    if (btnMatButton[i+1][j].getText().equals("L")){
+                      btnMatButton[i+1][j].setText(nd[0]);
+                      btnMatButton[i+1][j].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "abajo"+"moverse"+"\n";
+                    }
+          
+                    if(i!=0){
+                      if (btnMatButton[i-1][j].getText().equals("L")){
+                        btnMatButton[i-1][j].setText(nd[0]);
+                        btnMatButton[0][j].setBackground(Color.white); 
+                        temp++;
+                        move += "Nombre: "+ nd[d] + "arriba"+"moverse"+"\n";
+                      }
+                    }
+                    break;
+                  case 3://case tempDate
+                   //jugador por hacer 1 movimiento con 0 movimientos y jugador 2 
+                    System.out.println("1 pasos");
+                    
+                    if(btnMatButton[i+1][j].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "Abajo"+"Masacre"+"\n";
+                    }
+                    
+                    if(btnMatButton[i][j+1].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Masacre"+"\n";
+                    }
+                    
+                    if(btnMatButton[i-1][j].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "arriba"+"Masacre"+"\n";
+                    }
+                    
+                    if(btnMatButton[i][j-1].getText().equals("M")){
+                      JOptionPane.showMessageDialog(null, "Game Over Masacre");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Masacre"+"\n";
+                    }
+
+                    if(btnMatButton[i+1][j].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "abajo"+"Teletrasportacion"+"\n";
+                    }
+                    
+                    if(btnMatButton[i][j+1].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Teletrasportacion"+"\n";
+                    }
+                    
+                    
+                    if(btnMatButton[i-1][j].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "arriba"+"Teletrasportacion"+"\n";
+                    }
+                    
+                    if(btnMatButton[i][j-1].getText().equals("TR")){
+                      JOptionPane.showMessageDialog(null, "Teletrasportacion");
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Teletrasportacion"+"\n";
+                      temp++;
+                    }
+                    if(btnMatButton[i+1][j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "abajo"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                    }
+                    
+                    if(btnMatButton[i-1][j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "arriba"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                    }
+                    
+                    if(btnMatButton[i][1+j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                    }
+                    
+                    if(btnMatButton[i][1-j].getText().equals("LU")){
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Suerte"+"\n";
+                      JOptionPane.showMessageDialog(null, "Suerte");
+                      temp++;
+                    }
+                    
+                    if(btnMatButton[i+1][j].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "abajo"+"Trampa"+"\n";
+                    }
+                    if(btnMatButton[i-1][j].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      temp++;
+                      move +=  "Nombre: "+ nd[d] + "arriba"+"Trampa"+"\n";
+                    }
+                    if(btnMatButton[i][j+1].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      move +=  "Nombre: "+ nd[d] + "derecha"+"Trampa"+"\n";
+                      temp++;
+                    }
+                    if(btnMatButton[i+1][j-1].getText().equals("T")){
+                      JOptionPane.showMessageDialog(null, "Trampa");
+                      move +=  "Nombre: "+ nd[d] + "izquierda"+"Trampa"+"\n";
+                      temp++;
+                    }
+   
+                    if (btnMatButton[i][j+1].getText().equals("L")){
+                      btnMatButton[i][j+1].setText(nd[0]);
+                      btnMatButton[i][j+1].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "derecha"+"moverse"+"\n";
+                    }
+  
+                    if (btnMatButton[i][j-1].getText().equals("L")){
+                      btnMatButton[i][j-1].setText(nd[0]);
+                      btnMatButton[i][j-1].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "izquierda"+"moverse"+"\n";
+                    }
+
+                    if (btnMatButton[i+1][j].getText().equals("L")){
+                      btnMatButton[i+1][j].setText(nd[0]);
+                      btnMatButton[i+1][j].setBackground(Color.white); 
+                      temp++;
+                      move += "Nombre: "+ nd[d] + "abajo"+"moverse"+"\n";
+                    }
+                    
+                    if(i!=0){
+                      if (btnMatButton[i-1][j].getText().equals("L")){
+                        btnMatButton[i-1][j].setText(nd[0]);
+                        btnMatButton[0][j].setBackground(Color.white); 
+                        temp++;
+                        move += "Nombre: "+ nd[d] + "arriba"+"moverse"+"\n";
+                      }
+                    }
+                    break;
+                }
+                  break;
+                case 1://case temp
+                  
+                  break;//case temp
+                case 2:
+                  
+                  break;//case temp
+                case 3:
+                  
+                  break;
+                  
+              }
+                break;
+              case 2: //case nA
+                switch (temp) 
+              {
+                case 1://case temp
+                  switch (temDate) 
+                {
+                  case 0:
+                    break;
+                  case 1:
+                    break;
+                  case 2:
+                    break;
+                  case 3:
+                    break;
+                }
+                  break;
+                case 2:
+                  
+                  break;
+                case 3:
+                  
+                  break;
+                case 4:
+                  
+                  break;
+                  
+              }
+                break;
+              case 3: //case nA
+                switch (temp) 
+              {
+                case 1:
+                  switch (temDate) 
+                {
+                  case 0:
+                    break;
+                  case 1:
+                    break;
+                  case 2:
+                    break;
+                  case 3:
+                    break;
+                }
+                  break;
+                case 2:
+                  
+                  break;
+                case 3:
+                  
+                  break;
+                case 4:
+                  
+                  break;
+                  
+              }
+                break;
+              case 4: //case nA
+                switch (temp) 
+              {
+                case 1:
+                  switch (temDate) 
+                {
+                  case 0:
+                    break;
+                  case 1:
+                    break;
+                  case 2:
+                    break;
+                  case 3:
+                    break;
+                }
+                  break;
+                case 2:
+                  
+                  break;
+                case 3:
+                  
+                  break;
+                case 4:
+                  
+                  break;
+                  
+              }
+                break;
+            }
+          }        
+        }//funal de la condicion de L 
+      }//fin del boton
+    }
+    return btnMatButton;
+  }//final de metodo
+}//fianl de clase
